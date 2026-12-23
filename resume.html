@@ -1,583 +1,1158 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>R Arjun - My Web Resume</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjun R — Transportation Operations, Automation & Data Science</title>
+  <meta name="description" content="Interactive portfolio and web resume of Arjun R — Transportation Specialist at Amazon (Central Ops), ex-Deloitte USI Analyst, M.Sc. Data Science candidate, and Quantum & Automation enthusiast." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-      /* Internal CSS */
-      /* Responsive layout */
-      @media only screen and (max-width: 600px) {
-        .profile-content {
-          flex-direction: column; /* Change flex direction to column for smaller screens */
-        }
-    
-        .profile-image,
-        .profile-bio {
-          width: 100%; /* Make profile image and bio take full width on smaller screens */
-          padding: 10px; /* Reduce padding for smaller screens */
-        }
-    
-        .card {
-          margin-left: 10px; /* Adjust margin for smaller screens */
-          margin-right: 10px; /* Adjust margin for smaller screens */
-        }
-      }
-    
-    body {
-      font-family: Arial, sans-serif;
+    :root {
+      --bg-primary: #060911;
+      --bg-secondary: #0c1220;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-hover: rgba(20, 31, 56, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(16, 185, 129, 0.42);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #10b981;
+      --accent-secondary: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.18);
+      --pill-bg: rgba(16, 185, 129, 0.1);
+      --pill-text: #34d399;
+      --input-bg: rgba(9, 14, 26, 0.85);
+      --nav-bg: rgba(6, 9, 17, 0.82);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #fafaf8;
+      --bg-secondary: #f1f5f9;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-accent: rgba(79, 70, 229, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #4f46e5;
+      --accent-secondary: #f97316;
+      --accent-glow: rgba(79, 70, 229, 0.12);
+      --pill-bg: rgba(79, 70, 229, 0.08);
+      --pill-text: #4338ca;
+      --input-bg: rgba(248, 250, 252, 0.95);
+      --nav-bg: rgba(250, 250, 248, 0.86);
+    }
+
+    * {
       box-sizing: border-box;
-      scroll-padding-top: 100px; /* Scroll padding */
-      background-image: url('https://arjun33388.github.io/My-Resume/Freebie-GradientTextures-01.jpg'); /* Replace 'your-background-image.jpg' with your image file */
-      background-size: cover; /* Cover the entire viewport */
-      background-attachment: fixed; /* Make the background fixed */
-      margin: 0; /* Remove default margin */
-      margin-top: 150px;
-      margin-bottom: 120px;
-      padding: 0; /* Remove default padding */
-      transition: transform 0.5s ease;
     }
-    
-    header {
-      background-image: linear-gradient(to right, rgb(249, 3, 212) , rgb(39, 81, 250));
-      opacity: 100%;
-      color: #000000;
-      text-align: center;
-      padding: 0;
-      margin: 0;
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Background Atmosphere */
+    .bg-grid-pattern {
+      background-size: 38px 38px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    }
+
+    html[data-theme="light"] .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(79, 70, 229, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 70, 229, 0.045) 1px, transparent 1px);
+    }
+
+    .ambient-orb {
       position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      transition: top 0.3s ease; /* Add transition for smooth effect */
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.5s ease, background 0.5s ease;
     }
-    
-    header.hidden {
-      top: -300px; /* Hide header when scrolled */
+
+    html[data-theme="dark"] .orb-1 {
+      top: -120px;
+      right: -80px;
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14), transparent 70%);
     }
-    
-    .profile-content {
-      display: flex;
+
+    html[data-theme="dark"] .orb-2 {
+      bottom: 10%;
+      left: -120px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.11), transparent 70%);
     }
-    
-    .profile-image {
-      flex: 0 0 50%; /* 50% width for the image */
-      padding: 20px;
+
+    html[data-theme="light"] .orb-1 {
+      top: -100px;
+      right: -60px;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.14), transparent 70%);
+    }
+
+    html[data-theme="light"] .orb-2 {
+      bottom: 8%;
+      left: -100px;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.12), transparent 70%);
+    }
+
+    /* Glass Card & Mouse Spotlight */
+    .glass-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--accent-glow), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.28);
+    }
+
+    html[data-theme="light"] .glass-card:hover {
+      box-shadow: 0 16px 36px -14px rgba(79, 70, 229, 0.14);
+    }
+
+    /* Zero-Jitter CSS Grid Accordion */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item.open .accordion-body {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-chevron {
       transition: transform 0.3s ease;
     }
 
-    .profile-image:hover {
-      transform: scale(1.15); /* Increase scale on hover */
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
     }
-    
-    .profile-bio {
-      flex: 1; /* Remaining width for the bio */
-      padding: 20px;
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    
-    .profile-bio h2 {
-      color: #000000;
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
-    
-    .profile-bio p {
-      color: #000000;
-    }
-    
-    nav {
-      background-image: linear-gradient(to bottom, rgb(249, 3, 212) , rgb(39, 81, 250));
-      opacity: 90%;
-      text-align: center;
-      padding: 10px 0;
+
+    /* Left Quick-Jump Rail */
+    .quick-rail {
       position: fixed;
-      top: 0;
       left: 0;
-      height: 100%;
-      width: 200px;
-      transition: left 0.3s ease;
-      z-index: 1001;
-      display: flex; /* Add display flex */
-      flex-direction: column; /* Arrange items vertically */
-    }
-    
-    nav.left {
-      left: -200px;
-    }
-    
-    nav.open {
-      left: 0;
-    }
-    
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 20px;
-      display: block;
-      transition: transform 0.3s ease; /* Add transition effect */
-    }
-    
-    nav a:hover {
-      background-color: #5b1d56;
-      transform: scale(1.05); /* Increase scale on hover */
-    }
-    
-    .social-icons-nav {
-      margin-top: auto; /* Pushes the icons to the bottom */
-    }
-    
-    .social-icons-nav a {
-      margin: 0 10px;
-    }
-    
-    .social-icons-nav img {
-      width: 40px;
-      transition: all 0.3s ease;
-    }
-    
-    .social-icons-nav a:hover img {
-      transform: scale(1.1);
+      top: 50%;
+      transform: translateY(-50%) translateX(calc(-100% + 12px));
+      z-index: 40;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .card {
-      background-color: #f9f9f9;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      transition: transform 0.3s ease; /* Add transition effect */
-    }
-    
-    .card:hover {
-      transform: scale(1.05); /* Increase scale on hover */
-    }
-    
-    
-    form {
-      display: flex;
-      flex-direction: column;
-    }
-    
-    form label {
-      margin-bottom: 5px;
-    }
-    
-    form input,
-    form textarea {
-      padding: 10px;
-      margin-bottom: 10px;
-      border: 1px solid #5fcaff;
-      border-radius: 5px;
-      box-sizing: border-box;
-      width: calc(100% - 22px); /* Adjusted width to account for padding */
-    }
-    
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"] {
-      display: inline-block;
-      width: calc(50% - 11px); /* Adjusted width for first name and last name */
-    }
-    
-    button[type="submit"] {
-      padding: 10px;
-      background-color: #9700b1;
-      color: #000000;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-    
-    button[type="submit"]:hover {
-      background-color: #6c009a;
-    }
-    
-    footer {
-      background-image: linear-gradient(to right,white, rgb(249, 3, 212) , rgb(39, 81, 250));
-      opacity: 80%;
-      color: #000000;
-      text-align: center;
-      padding: 20px;
-      position: fixed;
-      bottom: -80px; /* Initially hidden */
-      width: 100%;
-      z-index: 1000;
-      transition: all 0.3s ease;
-      opacity: 0; /* Initially hidden */
-    }
-    
-    footer.bottom {
-      bottom: 0; /* Position at the bottom when scrolled */
-      opacity: 1; /* Show footer when at the bottom */
-    }
-    
-    footer.open {
-      opacity: 80%; /* Show footer when hovered */
-    }
-    
-    .social-icons {
-      display: flex;
-    }
-    
-    .social-icons a {
-      margin: 0 10px;
-    }
-    
-    .social-icons img {
-      width: 40px;
-      transition: all 0.3s ease;
-    }
-    
-    .social-icons a:hover img {
-      transform: scale(1.1);
-    }
-    
-    .contact-info {
-      position: absolute;
-      right: 20px;
-      bottom: 20px;
-    }
-    
-    .contact-info p {
-      margin: 0;
-      margin-right: 25px;
-    }
-    
-    .contact-info a {
-      color: #000000;
-      text-decoration: none;
-    }
-    
-    .contact-info a:hover {
-      text-decoration: underline;
+    .quick-rail:hover,
+    .quick-rail:focus-within {
+      transform: translateY(-50%) translateX(0);
     }
 
-    .container {
-      width: 100%; /* Set the width of the container to 100% */
-      margin: 20px auto; /* Set margin to center the container horizontally */
-      padding: 0 20px; /* Add padding for content spacing */
-      box-sizing: border-box; /* Ensure padding doesn't affect the width */
+    /* Skill Pill */
+    .tech-pill {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--border-accent);
     }
 
-    .card {
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      margin-bottom: 20px;
-      width: 100%; /* Set the width of the cards to 100% */
-      max-width: 800px; /* Set maximum width for larger screens */
-      margin-left: auto;
-      margin-right: auto;
-      background-image: url('https://t3.ftcdn.net/jpg/04/56/00/16/360_F_456001627_vYt7ZFjxEQ1sshme67JAXorKRPo8gsfN.jpg'); 
-      background-size: cover; /* Cover the entire card */
-      background-position: center; /* Center the background image */
-    }
-    .card .content {
-      display: none; /* Hide the content by default */
-      transition: display 0.5s ease; /* Add transition effect */
-    }
-    
-    .card:hover .content {
-      display: block; /* Display the content when card is hovered */
-    }    
-
-    .card-content {
-      padding: 20px;
+    /* Active Nav Link */
+    .nav-link.active {
+      color: var(--accent-primary);
+      font-weight: 600;
     }
 
-    img {
-      max-width: 100%;
-      border-radius: 10px 10px 0 0;
-    }
-
-    h2 {
-      text-decoration: underline;
-      font-style: oblique;
-      font-weight: bold;
-      font-variant-position: super;
-      color: #000000;
-    }
-
-    p {
-      color: #000000;
-    }
-
-    ul {
-      color: #000000;
+    /* Print Styles */
+    @media print {
+      .no-print, .quick-rail, .ambient-orb, header, footer, #contact-form-wrapper {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .accordion-body {
+        grid-template-rows: 1fr !important;
+      }
     }
   </style>
 </head>
-<body>
+<body class="bg-grid-pattern min-h-screen relative selection:bg-emerald-500/30 selection:text-emerald-200">
 
-<header>
-  <div class="profile-image">
-    <img src="https://arjun33388.github.io/My-Resume/Portfolio-header.png" alt="Profile Picture" height="150px" width="auto">
-  </div>
-</header>
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
 
-<nav>
-  <a href="https://drive.google.com/file/d/1QkACeuS6w_GZg80wbFVp_3yomsFY1PdZ/view?usp=sharing"><img src="https://resumeworded.com/assets/images/resume-guides/digital-transformation-leader.png" height="90px" width="auto"></a>
-  <a onclick="scrollToSection('profile')">Profile</a>
-  <a onclick="scrollToSection('education')">Education</a>
-  <a onclick="scrollToSection('interests')">Experience</a>
-  <a onclick="scrollToSection('projects')">Projects</a>
-  <a onclick="scrollToSection('certifications')">Certifications</a>
-  <a onclick="scrollToSection('skills')">Key Skills</a>
-  <a onclick="scrollToSection('technical-skills')">Technical Skills</a>
-  <a onclick="scrollToSection('achievements')">Volunteering</a>
-  <a onclick="scrollToSection('more')">For More Information</a>
-  <div class="social-icons-nav">
-    <a href="https://www.linkedin.com/in/-arjun--r/"><img src="https://arjun33388.github.io/My-Resume/linkedin-logo-png-1837.png" alt="LinkedIn"></a>
-    <a href="https://github.com/Arjun33388"><img src="https://arjun33388.github.io/My-Resume/512x512-logo-27170.png" alt="GitHub"></a>
-    <a href="https://www.instagram.com/_arjun__r"><img src="https://arjun33388.github.io/My-Resume/—Pngtree—instagram icon instagram logo_3584852.png" alt="Instagram"></a>
-    <a href="https://www.facebook.com/arjun33388"><img src="https://arjun33388.github.io/My-Resume/logo-facebookpng-32204.png" alt="Facebook"></a>
-  </div>
-</nav>
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] z-[60] transition-all duration-100" style="width: 0%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));"></div>
 
-<div id="profile" class="container">
-  <!-- Profile -->
-  <div class="card">
-    <div class="profile-content">
-      <div class="profile-image">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczN4x90w35EVEQx5peeCtfOT4fMNLsTYe3TzRMd2HHtAEonqnyfcncHDoKKaZ6AkOgCD9678_KmYJunZpITicTwA1gOauychUcaY5udxkyIXa8R5tpwxtmnWKa-Qf6-SGOiXzOACvYoI8GXtqLWA_reONw=w1474-h928-s-no-gm?authuser=0" alt="Profile Picture">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-300" style="background: var(--nav-bg); border-color: var(--border-subtle);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Monogram -->
+      <a href="#overview" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display font-extrabold text-sm tracking-tight text-white shadow-md transition-transform group-hover:scale-105" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+          AR
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-base tracking-tight block">Arjun R</span>
+          <span class="font-mono-code text-[10px] uppercase tracking-widest block" style="color: var(--text-muted);">Portfolio // 2026</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm" style="color: var(--text-secondary);">
+        <a href="#overview" class="nav-link hover:opacity-100 transition">Overview</a>
+        <a href="#experience" class="nav-link hover:opacity-100 transition">Experience</a>
+        <a href="#projects" class="nav-link hover:opacity-100 transition">Projects</a>
+        <a href="#skills" class="nav-link hover:opacity-100 transition">Skills</a>
+        <a href="#education" class="nav-link hover:opacity-100 transition">Education</a>
+        <a href="#beyond" class="nav-link hover:opacity-100 transition">Beyond Work</a>
+        <a href="#contact" class="nav-link hover:opacity-100 transition">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Social Icons, Theme Toggle, Print -->
+      <div class="flex items-center gap-2">
+        <a href="https://www.linkedin.com/in/-arjun--r/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="p-2 rounded-lg border transition hover:scale-105" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="https://github.com/Arjun33388" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="p-2 rounded-lg border transition hover:scale-105 hidden sm:inline-flex" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+        </a>
+        <a href="mailto:arjun33388@gmail.com" aria-label="Email" title="Email Arjun" class="p-2 rounded-lg border transition hover:scale-105 hidden sm:inline-flex" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="Toggle Light or Dark Theme" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition hover:scale-105 cursor-pointer" style="border-color: var(--border-accent); background: var(--pill-bg); color: var(--pill-text);">
+          <span id="theme-icon-sun" class="hidden">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span id="theme-icon-moon">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span id="theme-label">Techie Dark</span>
+        </button>
+
+        <!-- Print Button -->
+        <button onclick="window.print()" type="button" title="Print / Save PDF" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition hover:opacity-90 cursor-pointer" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          <span>Print</span>
+        </button>
       </div>
-      <div class="profile-bio">
-        <u><h2>About me</h2></u>
-        <p>Passionate and driven computer science student with a keen eye for problem-solving and a demonstrated ability to deliver tangible outcomes. I excel in environments that foster collaboration and innovation. Committed to leveraging my skills and enthusiasm to drive meaningful contributions to the world.<li> | <u>Technology enthusiast</u> | </li></p>
+    </div>
+  </header>
+
+  <!-- Left Collapsible Quick-Jump Rail (Desktop) -->
+  <aside class="quick-rail hidden xl:flex items-center no-print" aria-label="Quick Section Navigation">
+    <div class="glass-card rounded-r-2xl py-3 px-3 flex flex-col gap-2 shadow-xl border-l-0">
+      <span class="font-mono-code text-[10px] uppercase tracking-wider px-2 pb-1 border-b" style="color: var(--text-muted); border-color: var(--border-subtle);">Quick Jump</span>
+      <a href="#overview" class="text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/10 transition" style="color: var(--text-secondary);">01. Overview</a>
+      <a href="#experience" class="text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/10 transition" style="color: var(--text-secondary);">02. Experience</a>
+      <a href="#projects" class="text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/10 transition" style="color: var(--text-secondary);">03. Projects</a>
+      <a href="#skills" class="text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/10 transition" style="color: var(--text-secondary);">04. Skills</a>
+      <a href="#education" class="text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/10 transition" style="color: var(--text-secondary);">05. Education</a>
+      <a href="#beyond" class="text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/10 transition" style="color: var(--text-secondary);">06. Beyond Work</a>
+      <a href="#contact" class="text-xs px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/10 transition" style="color: var(--text-secondary);">07. Contact</a>
+    </div>
+    <div class="w-3 h-16 rounded-r-full flex items-center justify-center opacity-75" style="background: var(--accent-primary);">
+      <span class="w-1 h-6 rounded-full bg-white/80"></span>
+    </div>
+  </aside>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-28 space-y-20">
+
+    <!-- 1. MINIMAL TELEMETRY OVERVIEW -->
+    <section id="overview" class="space-y-8 reveal">
+      <!-- Telemetry Pill -->
+      <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border font-mono-code text-xs" style="background: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);">
+        <span class="inline-flex items-center gap-1.5 font-semibold" style="color: var(--accent-primary);">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-primary);"></span>
+          ONLINE
+        </span>
+        <span style="color: var(--text-muted);">|</span>
+        <span>LOC // HYD · 500010</span>
+        <span class="hidden sm:inline" style="color: var(--text-muted);">|</span>
+        <span class="hidden sm:inline" style="color: var(--text-muted);">NODE // 10.24.08.1</span>
+      </div>
+
+      <!-- Hero Headline & Concise Summary -->
+      <div class="max-w-3xl space-y-4">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+          Arjun R
+        </h1>
+        <p class="text-lg sm:text-xl font-medium" style="color: var(--accent-primary);">
+          Transportation Specialist · Workflow Automation &amp; Quantum Computing Explorer
+        </p>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+          Optimizing North America third-mile fleet operations at Amazon through Python scraping automation and QuickSight analytics, backed by enterprise financial systems experience at Deloitte USI.
+        </p>
+      </div>
+
+      <!-- 4-Card Minimal Overview Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <span class="font-mono-code text-[11px] uppercase tracking-wider block" style="color: var(--text-muted);">Current Role</span>
+          <p class="font-display font-bold text-base">Amazon</p>
+          <p class="text-xs" style="color: var(--text-secondary);">NA Last Mile Fleet · Central Ops</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <span class="font-mono-code text-[11px] uppercase tracking-wider block" style="color: var(--text-muted);">Research &amp; Focus</span>
+          <p class="font-display font-bold text-base">Quantum &amp; Automation</p>
+          <p class="text-xs" style="color: var(--text-secondary);">Qiskit, QAOA &amp; Process Bots</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono-code text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Postgraduate</span>
+            <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded" style="background: var(--pill-bg); color: var(--text-muted);">ongoing</span>
+          </div>
+          <p class="font-display font-bold text-base">M.Sc. Data Science</p>
+          <p class="text-xs" style="color: var(--text-secondary);">Chandigarh University</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <span class="font-mono-code text-[11px] uppercase tracking-wider block" style="color: var(--text-muted);">Prior Foundation</span>
+          <p class="font-display font-bold text-base">Deloitte USI &amp; B.Sc. CSE</p>
+          <p class="text-xs" style="color: var(--text-secondary);">SWIFT Deployment · Loyola Academy</p>
+        </div>
+      </div>
+
+      <!-- Minimal Action Links -->
+      <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+        <a href="#experience" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white shadow-md transition hover:scale-[1.02]" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+          View Experience
+        </a>
+        <a href="#contact" class="px-5 py-2.5 rounded-xl text-sm font-semibold border transition hover:scale-[1.02]" style="border-color: var(--border-subtle); background: var(--bg-card); color: var(--text-primary);">
+          Get in Touch
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. WORK EXPERIENCE -->
+    <section id="experience" class="space-y-6 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-widest" style="color: var(--accent-primary);">02 // Career Trajectory</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Work Experience</h2>
+        </div>
+        <button id="toggle-all-exp" type="button" class="text-xs font-mono-code underline underline-offset-4 self-start sm:self-auto cursor-pointer no-print" style="color: var(--text-secondary);">
+          Expand / Collapse All
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- AMAZON -->
+        <article class="glass-card rounded-2xl accordion-item open">
+          <button type="button" class="w-full text-left p-5 sm:p-6 flex items-start sm:items-center justify-between gap-4 cursor-pointer" onclick="toggleAccordion(this)">
+            <div class="flex items-start sm:items-center gap-4">
+              <!-- Amazon Custom SVG Logo Badge -->
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-[#131921] border border-slate-700/70 shadow-inner">
+                <svg class="w-9 h-9" viewBox="0 0 64 40" fill="none">
+                  <text x="7" y="21" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.4">amazon</text>
+                  <path d="M13 26.5C22.5 32.5 39.5 32.5 49.5 26" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M46.5 23.8L50.8 25.6L48.6 29.8" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-bold text-lg">Transportation Specialist</h3>
+                  <span class="font-mono-code text-[11px] px-2.5 py-0.5 rounded-full tech-pill font-medium">Central Ops</span>
+                </div>
+                <p class="text-sm font-medium mt-0.5" style="color: var(--text-secondary);">Amazon · Full-time · Hyderabad (Remote)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-mono-code text-xs hidden sm:inline-block px-2.5 py-1 rounded-lg border" style="border-color: var(--border-subtle); color: var(--text-secondary);">Jul 2026 – Present</span>
+              <svg class="w-5 h-5 accordion-chevron" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="px-5 sm:px-6 pb-6 pt-1 border-t space-y-3 text-sm" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+                <p class="font-mono-code text-xs sm:hidden" style="color: var(--text-muted);">Jul 2026 – Present</p>
+                <ul class="space-y-2 list-disc pl-5">
+                  <li>Manage third-mile supply chain execution and North America (NA) delivery fleet operations, driving SLA adherence across high-volume logistics workflows.</li>
+                  <li>Developed Python-based web scraping and task automation bots that measurably reduced SLA turnaround times and manual click rates per task.</li>
+                  <li>Built operational telemetry views and KPI tracking reports in <strong>Amazon QuickSight</strong> and SQL to surface fleet bottlenecks and streamline evolving Central Ops processes.</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">NA Third-Mile Ops</span>
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">Python Scraping Bots</span>
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">Amazon QuickSight</span>
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">Process Streamlining</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DELOITTE USI -->
+        <article class="glass-card rounded-2xl accordion-item open">
+          <button type="button" class="w-full text-left p-5 sm:p-6 flex items-start sm:items-center justify-between gap-4 cursor-pointer" onclick="toggleAccordion(this)">
+            <div class="flex items-start sm:items-center gap-4">
+              <!-- Deloitte Custom SVG Logo Badge -->
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-[#0b0f17] border border-slate-700/70 shadow-inner">
+                <svg class="w-9 h-9" viewBox="0 0 64 40" fill="none">
+                  <text x="6" y="25" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="-0.3">Deloitte</text>
+                  <circle cx="57.5" cy="23.5" r="2.6" fill="#86BC25"/>
+                </svg>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-bold text-lg">Associate Analyst — Solutions Enterprise</h3>
+                  <span class="font-mono-code text-[11px] px-2.5 py-0.5 rounded-full tech-pill font-medium">SWIFT Deployment</span>
+                </div>
+                <p class="text-sm font-medium mt-0.5" style="color: var(--text-secondary);">Deloitte USI · Full-time · Hyderabad (Hybrid)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-mono-code text-xs hidden sm:inline-block px-2.5 py-1 rounded-lg border" style="border-color: var(--border-subtle); color: var(--text-secondary);">Jun 2025 – Jul 2026</span>
+              <svg class="w-5 h-5 accordion-chevron" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="px-5 sm:px-6 pb-6 pt-1 border-t space-y-3 text-sm" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+                <p class="font-mono-code text-xs sm:hidden" style="color: var(--text-muted);">Jun 2025 – Jul 2026</p>
+                <ul class="space-y-2 list-disc pl-5">
+                  <li>Served as Front-Line Support Analyst for global enterprise financial platforms including <strong>SWIFT</strong>, <strong>SAP ERP</strong>, <strong>SAP Ariba</strong>, <strong>Concur</strong>, and DTE.</li>
+                  <li>Analyzed high-volume system logs to isolate recurring error patterns and standardize incident fixes, reducing mean resolution time.</li>
+                  <li>Contributed to the SWIFT deployment support team for DSA firms, bridging non-technical finance stakeholders and backend engineering teams.</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">SWIFT Payments</span>
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">SAP ERP &amp; Ariba</span>
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">Concur</span>
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">Deloitte University</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- GWR PROFESSIONAL SERVICES -->
+        <article class="glass-card rounded-2xl accordion-item">
+          <button type="button" class="w-full text-left p-5 sm:p-6 flex items-start sm:items-center justify-between gap-4 cursor-pointer" onclick="toggleAccordion(this)">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 font-display font-extrabold text-sm border" style="background: var(--bg-secondary); border-color: var(--border-subtle); color: var(--accent-primary);">
+                GWR
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg">Program &amp; Operations Coordinator</h3>
+                <p class="text-sm font-medium mt-0.5" style="color: var(--text-secondary);">GWR Professional Services · Contractor · Hybrid</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-mono-code text-xs hidden sm:inline-block px-2.5 py-1 rounded-lg border" style="border-color: var(--border-subtle); color: var(--text-secondary);">Jan 2025 – Mar 2025</span>
+              <svg class="w-5 h-5 accordion-chevron" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="px-5 sm:px-6 pb-6 pt-1 border-t space-y-3 text-sm" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+                <p class="font-mono-code text-xs sm:hidden" style="color: var(--text-muted);">Jan 2025 – Mar 2025</p>
+                <ul class="space-y-2 list-disc pl-5">
+                  <li>Led program operations and business development coordination from planning through execution across cross-functional stakeholders.</li>
+                  <li>Streamlined operational trackers, milestone reporting, and resource schedules using <strong>Microsoft Excel</strong> and <strong>Smartsheet</strong>.</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">Microsoft Excel</span>
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">Smartsheet</span>
+                  <span class="font-mono-code text-[11px] px-2.5 py-1 rounded-md border" style="border-color: var(--border-subtle);">Program Operations</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EARLIER INTERNSHIPS (YBI & CODTECH) -->
+        <article class="glass-card rounded-2xl accordion-item">
+          <button type="button" class="w-full text-left p-5 sm:p-6 flex items-start sm:items-center justify-between gap-4 cursor-pointer" onclick="toggleAccordion(this)">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 font-display font-extrabold text-sm border" style="background: var(--bg-secondary); border-color: var(--border-subtle); color: var(--accent-secondary);">
+                INT
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg">Data Science, Python, AI/ML &amp; Power BI Internships</h3>
+                <p class="text-sm font-medium mt-0.5" style="color: var(--text-secondary);">YBI Foundation &amp; CodTech IT Solutions · Remote</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-mono-code text-xs hidden sm:inline-block px-2.5 py-1 rounded-lg border" style="border-color: var(--border-subtle); color: var(--text-secondary);">Jun 2024 – Jan 2025</span>
+              <svg class="w-5 h-5 accordion-chevron" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="px-5 sm:px-6 pb-6 pt-1 border-t space-y-3 text-sm" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+                <p class="font-mono-code text-xs sm:hidden" style="color: var(--text-muted);">Jun 2024 – Jan 2025</p>
+                <ul class="space-y-2 list-disc pl-5">
+                  <li><strong>Data Science &amp; AI/ML Intern (YBI Foundation):</strong> Built automated data processing workflows, predictive models, and reinforcement learning prototypes.</li>
+                  <li><strong>Python Programming Intern (YBI Foundation):</strong> Engineered Pandas analytics pipelines, Django web prototypes, and ML recommendation engines.</li>
+                  <li><strong>Power BI Intern (CodTech IT Solutions):</strong> Designed interactive business intelligence dashboards and KPI visualizations for operational reporting.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS & LABS -->
+    <section id="projects" class="space-y-6 reveal">
+      <div>
+        <span class="font-mono-code text-xs uppercase tracking-widest" style="color: var(--accent-primary);">03 // Engineering &amp; Research</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Featured Projects</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Project 1 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-full tech-pill">Operations Automation</span>
+              <span class="font-mono-code text-xs" style="color: var(--text-muted);">2026</span>
+            </div>
+            <h3 class="font-display font-bold text-xl">NA Fleet Scraping &amp; SLA Bot Suite</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Automated browser extraction and workflow routing bots built to eliminate repetitive UI clicks, surface real-time fleet exceptions, and accelerate SLA resolution across third-mile delivery operations.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">Python</span>
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">Selenium / Scrapy</span>
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">QuickSight</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-full tech-pill">Quantum Computing</span>
+              <span class="font-mono-code text-xs" style="color: var(--text-muted);">Ongoing Lab</span>
+            </div>
+            <h3 class="font-display font-bold text-xl">Quantum Logistics &amp; QAOA Sandbox</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Translating vehicle routing and combinatorial scheduling constraints into QUBO Hamiltonians and testing variational quantum circuits using Qiskit simulators.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">Qiskit</span>
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">QAOA / VQE</span>
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">Python</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-full tech-pill">Machine Learning</span>
+              <span class="font-mono-code text-xs" style="color: var(--text-muted);">2024</span>
+            </div>
+            <h3 class="font-display font-bold text-xl">SmartFlick Finder</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Content-based movie recommendation engine leveraging NLP metadata feature extraction and Cosine Similarity scoring across multi-genre film datasets.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">Scikit-Learn</span>
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">Pandas</span>
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">Cosine Similarity</span>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-full tech-pill">Computer Vision</span>
+              <span class="font-mono-code text-xs" style="color: var(--text-muted);">2024</span>
+            </div>
+            <h3 class="font-display font-bold text-xl">Smart Security Camera System</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Event-triggered surveillance pipeline built with OpenCV frame-differencing and motion detection to capture footage selectively and minimize disk overhead.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">OpenCV</span>
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">Python</span>
+            <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">Image Processing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE SKILLS MATRIX (5 BALANCED CARDS) -->
+    <section id="skills" class="space-y-6 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-widest" style="color: var(--accent-primary);">04 // Technical Stack</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Interactive Skills Matrix</h2>
+        </div>
+
+        <!-- Domain Filter Pills -->
+        <div class="flex flex-wrap gap-2 no-print" id="skill-filters">
+          <button type="button" data-filter="all" class="skill-filter-btn active px-3 py-1.5 rounded-lg text-xs font-mono-code border transition cursor-pointer" style="background: var(--accent-primary); color: #ffffff; border-color: var(--accent-primary);">All</button>
+          <button type="button" data-filter="automation" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-code border transition cursor-pointer" style="border-color: var(--border-subtle); color: var(--text-secondary);">Automation &amp; Data</button>
+          <button type="button" data-filter="dev" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-code border transition cursor-pointer" style="border-color: var(--border-subtle); color: var(--text-secondary);">Software Dev</button>
+          <button type="button" data-filter="quantum" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-code border transition cursor-pointer" style="border-color: var(--border-subtle); color: var(--text-secondary);">Quantum (Basics)</button>
+          <button type="button" data-filter="enterprise" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-code border transition cursor-pointer" style="border-color: var(--border-subtle); color: var(--text-secondary);">Enterprise Platforms</button>
+          <button type="button" data-filter="languages" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-code border transition cursor-pointer" style="border-color: var(--border-subtle); color: var(--text-secondary);">Languages</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="skills-grid">
+        <!-- Card 1: Automation & Data -->
+        <div class="glass-card rounded-2xl p-5 space-y-4 skill-card" data-category="automation">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base">Automation, Analytics &amp; BI</h3>
+            <span class="font-mono-code text-[11px]" style="color: var(--accent-primary);">01</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Python Automation</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Amazon QuickSight</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">SQL</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Power BI</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Pandas &amp; NumPy</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Advanced Excel</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Smartsheet</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Software Development -->
+        <div class="glass-card rounded-2xl p-5 space-y-4 skill-card" data-category="dev">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base">Software Development</h3>
+            <span class="font-mono-code text-[11px]" style="color: var(--accent-primary);">02</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Git &amp; GitHub</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">JavaScript (ES6+)</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Selenium &amp; Scrapy</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Scikit-Learn</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">OpenCV</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">REST APIs</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">HTML5 &amp; CSS3</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Quantum Computing (Basics) -->
+        <div class="glass-card rounded-2xl p-5 space-y-4 skill-card" data-category="quantum">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base">Quantum Computing (Basics)</h3>
+            <span class="font-mono-code text-[11px]" style="color: var(--accent-primary);">03</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Qiskit</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Quantum Circuits</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">QAOA / VQE Basics</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">QUBO Modeling</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Linear Algebra</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Enterprise Financial Platforms (Separate Container) -->
+        <div class="glass-card rounded-2xl p-5 space-y-4 skill-card" data-category="enterprise">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base">Enterprise Financial Platforms</h3>
+            <span class="font-mono-code text-[11px]" style="color: var(--accent-primary);">04</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">SWIFT Payments</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">SAP ERP</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">SAP Ariba</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Concur</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">ServiceNow</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Salesforce</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">TMS</span>
+          </div>
+        </div>
+
+        <!-- Card 5: Languages & Communication (Separate Container) -->
+        <div class="glass-card rounded-2xl p-5 space-y-4 skill-card" data-category="languages">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base">Languages &amp; Communication</h3>
+            <span class="font-mono-code text-[11px]" style="color: var(--accent-primary);">05</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">English (Professional)</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Kannada (Native)</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Hindi (Conversational)</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Telugu (Elementary)</span>
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded-lg tech-pill">Spanish (Certificate)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDUCATION, CERTIFICATIONS & LEADERSHIP -->
+    <section id="education" class="space-y-6 reveal">
+      <div>
+        <span class="font-mono-code text-xs uppercase tracking-widest" style="color: var(--accent-primary);">05 // Academic &amp; Credentials</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Education &amp; Certifications</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Education Column (No CGPA displayed) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="glass-card rounded-2xl p-5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-base">Master of Science (M.Sc.) in Data Science</h3>
+                <span class="font-mono-code text-[10px] px-2 py-0.5 rounded" style="background: var(--pill-bg); color: var(--text-muted);">ongoing</span>
+              </div>
+              <span class="font-mono-code text-xs" style="color: var(--text-muted);">Jun 2026 – Present</span>
+            </div>
+            <p class="text-sm font-medium" style="color: var(--accent-primary);">Chandigarh University</p>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Specializing in statistical modeling, machine learning pipelines, and applied data analytics.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-base">B.Sc. in Computer Science &amp; Engineering</h3>
+              <span class="font-mono-code text-xs" style="color: var(--text-muted);">Aug 2022 – Apr 2025</span>
+            </div>
+            <p class="text-sm font-medium" style="color: var(--accent-primary);">Loyola Academy Degree &amp; PG College, Secunderabad</p>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+              Website Head of the Student Council (2024–2025) · Documentation Head of MAGIC Youth Core Committee (2023–2024) · Class Representative.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-base">Pre-University / Higher Secondary (MPC)</h3>
+              <span class="font-mono-code text-xs" style="color: var(--text-muted);">Jun 2020 – May 2022</span>
+            </div>
+            <p class="text-sm font-medium" style="color: var(--accent-primary);">Trividyaa Junior College, Hyderabad</p>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Mathematics, Physics, and Chemistry (TSBIE).</p>
+          </div>
+        </div>
+
+        <!-- Certifications & Leadership Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <h3 class="font-display font-bold text-base border-b pb-2" style="border-color: var(--border-subtle);">Licenses &amp; Certifications</h3>
+            <ul class="space-y-2.5 text-xs" style="color: var(--text-secondary);">
+              <li class="flex items-start justify-between gap-2">
+                <span><strong style="color: var(--text-primary);">CompTIA IT Fundamentals (ITF+ FC0-U61)</strong> · Udemy</span>
+                <span class="font-mono-code shrink-0" style="color: var(--text-muted);">2023</span>
+              </li>
+              <li class="flex items-start justify-between gap-2">
+                <span><strong style="color: var(--text-primary);">AI and Data Skills Certification</strong> · YBI Foundation</span>
+                <span class="font-mono-code shrink-0" style="color: var(--text-muted);">2024</span>
+              </li>
+              <li class="flex items-start justify-between gap-2">
+                <span><strong style="color: var(--text-primary);">Fundamentals of Cyber Security</strong> · Supraja Tech</span>
+                <span class="font-mono-code shrink-0" style="color: var(--text-muted);">2023</span>
+              </li>
+              <li class="flex items-start justify-between gap-2">
+                <span><strong style="color: var(--text-primary);">Introduction to Psychology</strong> · IIT Kanpur (NPTEL)</span>
+                <span class="font-mono-code shrink-0" style="color: var(--text-muted);">2023</span>
+              </li>
+              <li class="flex items-start justify-between gap-2">
+                <span><strong style="color: var(--text-primary);">Spanish Language Certificate</strong> · Loyola Academy</span>
+                <span class="font-mono-code shrink-0" style="color: var(--text-muted);">2023</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-2">
+            <h3 class="font-display font-bold text-base border-b pb-2" style="border-color: var(--border-subtle);">Community &amp; Leadership</h3>
+            <p class="text-xs font-semibold" style="color: var(--accent-primary);">Youth Leader &amp; Vision Hive Point of Contact · Let Us Dream</p>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+              Led youth leadership sessions, mentored student hubs, and organized technical seminars and debate forums on AI and Quantum Computing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BEYOND WORK & HOBBIES (PC HARDWARE LAB & LOYOLA ESPORTS) -->
+    <section id="beyond" class="space-y-6 reveal">
+      <div>
+        <span class="font-mono-code text-xs uppercase tracking-widest" style="color: var(--accent-primary);">06 // Hardware &amp; Arena</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Beyond Work &amp; Hobbies</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Custom PC Building & Hardware Architecture -->
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-full tech-pill">Systems Hardware</span>
+            <svg class="w-5 h-5" style="color: var(--accent-primary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg">Custom PC Building &amp; Hardware Architecture</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Hands-on enthusiast in component-level PC assembly, workstation tuning, and diagnostics—covering CPU/GPU pairing, PCIe NVMe SSD OS migrations, DDR4/DDR5 memory configuration, airflow optimization, and BIOS/UEFI stability tuning.
+          </p>
+        </div>
+
+        <!-- Competitive PC Gaming & Loyola Esports -->
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-full tech-pill">Team Member · Loyola Esports</span>
+            <svg class="w-5 h-5" style="color: var(--accent-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg">Competitive PC Gaming &amp; Collegiate Esports</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Competed as a <strong>Team Member of Loyola Esports</strong> in tactical FPS tournaments (Valorant), combining high-refresh-rate frame pacing optimization, network latency tuning, and coordinated team strategy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION (DIRECT WHATSAPP & EMAIL DISPATCH) -->
+    <section id="contact" class="space-y-6 reveal">
+      <div>
+        <span class="font-mono-code text-xs uppercase tracking-widest" style="color: var(--accent-primary);">07 // Connect</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Get In Touch</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Direct Contact Channels -->
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Reach out for opportunities in supply chain analytics, workflow automation, data science, or quantum computing collaborations.
+          </p>
+
+          <div class="space-y-3">
+            <a href="mailto:arjun33388@gmail.com" class="glass-card rounded-xl p-4 flex items-center gap-3.5 block">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: var(--pill-bg); color: var(--accent-primary);">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="min-w-0">
+                <span class="font-mono-code text-[11px] uppercase block" style="color: var(--text-muted);">Email</span>
+                <span class="text-sm font-semibold truncate block">arjun33388@gmail.com</span>
+              </div>
+            </a>
+
+            <a href="https://wa.me/917075734363" target="_blank" rel="noopener" class="glass-card rounded-xl p-4 flex items-center gap-3.5 block">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: var(--pill-bg); color: var(--accent-primary);">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17l-3.12.82l.83-3.04l-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31c-.22.25-.86.84-.86 2.05c0 1.21.88 2.38 1 2.54c.13.16 1.73 2.64 4.19 3.7c.59.25 1.04.4 1.4.51c.59.19 1.12.16 1.54.1c.47-.07 1.45-.59 1.65-1.16c.21-.57.21-1.06.15-1.16c-.07-.1-.23-.16-.48-.29c-.25-.12-1.45-.72-1.68-.8c-.22-.08-.39-.12-.55.12c-.16.25-.63.8-.78.96c-.14.17-.29.19-.53.06c-.25-.12-1.04-.38-1.98-1.22c-.73-.65-1.23-1.46-1.37-1.7c-.14-.25-.02-.38.11-.5c.11-.11.25-.29.37-.43c.12-.14.16-.25.25-.41c.08-.17.04-.31-.02-.43c-.06-.13-.55-1.33-.76-1.82c-.2-.48-.4-.41-.55-.42h-.47Z"/></svg>
+              </div>
+              <div>
+                <span class="font-mono-code text-[11px] uppercase block" style="color: var(--text-muted);">WhatsApp / Call</span>
+                <span class="text-sm font-semibold block">+91 70757 34363</span>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/-arjun--r/" target="_blank" rel="noopener" class="glass-card rounded-xl p-4 flex items-center gap-3.5 block">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: var(--pill-bg); color: var(--accent-primary);">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </div>
+              <div>
+                <span class="font-mono-code text-[11px] uppercase block" style="color: var(--text-muted);">LinkedIn</span>
+                <span class="text-sm font-semibold block">linkedin.com/in/-arjun--r</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive WhatsApp & Email Dispatch Form -->
+        <div id="contact-form-wrapper" class="lg:col-span-7 glass-card rounded-2xl p-6">
+          <form id="Userform" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="firstName" class="font-mono-code text-xs block mb-1.5" style="color: var(--text-secondary);">First Name *</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Arjun" required class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);" />
+              </div>
+              <div>
+                <label for="lastName" class="font-mono-code text-xs block mb-1.5" style="color: var(--text-secondary);">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" placeholder="R" required class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="email" class="font-mono-code text-xs block mb-1.5" style="color: var(--text-secondary);">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);" />
+              </div>
+              <div>
+                <label for="phone" class="font-mono-code text-xs block mb-1.5" style="color: var(--text-secondary);">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);" />
+              </div>
+            </div>
+
+            <div>
+              <label for="query" class="font-mono-code text-xs block mb-1.5" style="color: var(--text-secondary);">Message / Query *</label>
+              <textarea id="query" name="query" rows="4" placeholder="Write your message, role opportunity, or collaboration note..." required class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button type="button" onclick="sendInquiry('whatsapp')" class="flex-1 py-3 px-5 rounded-xl text-sm font-semibold text-white shadow-md transition hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer" style="background: #10b981;">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17l-3.12.82l.83-3.04l-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31c-.22.25-.86.84-.86 2.05c0 1.21.88 2.38 1 2.54c.13.16 1.73 2.64 4.19 3.7c.59.25 1.04.4 1.4.51c.59.19 1.12.16 1.54.1c.47-.07 1.45-.59 1.65-1.16c.21-.57.21-1.06.15-1.16c-.07-.1-.23-.16-.48-.29c-.25-.12-1.45-.72-1.68-.8c-.22-.08-.39-.12-.55.12c-.16.25-.63.8-.78.96c-.14.17-.29.19-.53.06c-.25-.12-1.04-.38-1.98-1.22c-.73-.65-1.23-1.46-1.37-1.7c-.14-.25-.02-.38.11-.5c.11-.11.25-.29.37-.43c.12-.14.16-.25.25-.41c.08-.17.04-.31-.02-.43c-.06-.13-.55-1.33-.76-1.82c-.2-.48-.4-.41-.55-.42h-.47Z"/></svg>
+                <span>Send via WhatsApp</span>
+              </button>
+
+              <button type="button" onclick="sendInquiry('email')" class="flex-1 py-3 px-5 rounded-xl text-sm font-semibold border transition hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer" style="border-color: var(--border-accent); background: var(--pill-bg); color: var(--pill-text);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>Send via Email</span>
+              </button>
+            </div>
+            <p id="form-feedback" class="font-mono-code text-xs hidden pt-1" style="color: var(--accent-primary);"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Call, WhatsApp, LinkedIn & Email Icons -->
+  <footer class="border-t py-8 px-4 sm:px-6 relative z-10" style="border-color: var(--border-subtle); background: var(--bg-secondary);">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-display font-bold text-sm">Arjun R</p>
+        <p class="font-mono-code text-xs" style="color: var(--text-muted);">Hyderabad, TS · Built for GitHub Pages</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <a href="tel:+917075734363" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-medium transition hover:scale-105" style="border-color: var(--border-subtle); background: var(--bg-card); color: var(--text-primary);">
+          <svg class="w-3.5 h-3.5" style="color: var(--accent-primary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call</span>
+        </a>
+
+        <a href="https://wa.me/917075734363" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-medium transition hover:scale-105" style="border-color: var(--border-subtle); background: var(--bg-card); color: var(--text-primary);">
+          <svg class="w-3.5 h-3.5 fill-current" style="color: #10b981;" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17l-3.12.82l.83-3.04l-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31c-.22.25-.86.84-.86 2.05c0 1.21.88 2.38 1 2.54c.13.16 1.73 2.64 4.19 3.7c.59.25 1.04.4 1.4.51c.59.19 1.12.16 1.54.1c.47-.07 1.45-.59 1.65-1.16c.21-.57.21-1.06.15-1.16c-.07-.1-.23-.16-.48-.29c-.25-.12-1.45-.72-1.68-.8c-.22-.08-.39-.12-.55.12c-.16.25-.63.8-.78.96c-.14.17-.29.19-.53.06c-.25-.12-1.04-.38-1.98-1.22c-.73-.65-1.23-1.46-1.37-1.7c-.14-.25-.02-.38.11-.5c.11-.11.25-.29.37-.43c.12-.14.16-.25.25-.41c.08-.17.04-.31-.02-.43c-.06-.13-.55-1.33-.76-1.82c-.2-.48-.4-.41-.55-.42h-.47Z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/-arjun--r/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-medium transition hover:scale-105" style="border-color: var(--border-subtle); background: var(--bg-card); color: var(--text-primary);">
+          <svg class="w-3.5 h-3.5 fill-current" style="color: var(--accent-primary);" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a href="mailto:arjun33388@gmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-medium transition hover:scale-105" style="border-color: var(--border-subtle); background: var(--bg-card); color: var(--text-primary);">
+          <svg class="w-3.5 h-3.5" style="color: var(--accent-primary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>Email</span>
+        </a>
       </div>
     </div>
+  </footer>
+
+  <!-- Mobile Bottom Quick-Dock -->
+  <div class="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl border px-3 py-2 flex items-center justify-around backdrop-blur-lg shadow-2xl no-print" style="background: var(--nav-bg); border-color: var(--border-subtle);">
+    <a href="#experience" class="text-[11px] font-mono-code py-1 px-2" style="color: var(--text-secondary);">Work</a>
+    <a href="#skills" class="text-[11px] font-mono-code py-1 px-2" style="color: var(--text-secondary);">Skills</a>
+    <a href="tel:+917075734363" aria-label="Call" class="p-2 rounded-xl" style="background: var(--pill-bg); color: var(--accent-primary);">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/-arjun--r/" target="_blank" rel="noopener" aria-label="LinkedIn" class="p-2 rounded-xl" style="background: var(--pill-bg); color: var(--accent-primary);">
+      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+    </a>
+    <a href="#contact" class="text-[11px] font-mono-code py-1 px-2 font-semibold" style="color: var(--accent-primary);">Contact</a>
   </div>
-</div>
 
-<div id="education" class="container">
-  <!-- Education -->
-  <div class="card">
-    <div class="card-content">
-      <h2>Education</h2>
-      <p><li><u>Loyola Academy, Secunderabad</u> -- Bachelor's Degree</li><br>August 2022 - Ongoing<br>Currently pursuing a Bachelor of Science specializing in Computer Science and Engineering.<div class="content">Academic Achievement: 9.66 CGPA (Till Date)<br><li>Activities:</li>Website Head of the Student Council - 2024 - 2025<br>Documentation Head of MAGIC Youth Core Committee - 2023 - 2024</div></p>
-      <p><li><u>Trividyaa Junior College, Suchitra</u> -- Pre-University</li><br>June 2020 - May 2022<br>Completed my Pre-University education majoring in Maths, Physics, and Chemistry.<br><div class="content">Academic Achievement: 95.2% (TSBIE)</div></p>
-    </div>
-  </div>
-</div>
+  <script>
+    // 1. Dual Theme Engine (Techie Dark / Lively Light)
+    const root = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    const iconSun = document.getElementById('theme-icon-sun');
+    const iconMoon = document.getElementById('theme-icon-moon');
 
-
-<div id="interests" class="container">
-  <!-- Interests -->
-  <div class="card">
-    <div class="card-content">
-      <h2>Work Experience</h2>
-      <ul>
-        <li><u>Data Science and AIML Intern</u> -- YBI Foundation<br>Internship -- July, 2024 - Present</li>
-        <div class="content"><ul><li>Exploring the fields of Data Science and Data Analytics.</li></ul></div><br>
-        <li><u>Python Programming Intern</u> -- YBI Foundation<br>Internship -- June, 2024 - August, 2024
-          <div class="content"><ul>
-            <li>Utilized Pandas library for data analysis, manipulation, and visualization purposes.</li>
-            <li>Constructed web-based applications using the Django framework.</li>
-            <li>Built A Movie Recommendation System powered by Machine Learning Algorithms.</li>
-          </ul></div>
-        </li><br>
-        <li><u>Artificial Intelligence and Machine Learning Intern</u> -- YBI Foundation<br>Internship -- June, 2024 - July, 2024
-          <div class="content"><ul>
-            <li>Developed Al models to automate data processing tasks.</li>
-            <li>Built prototypes of automated decision-making systems using reinforcement learning.</li>
-          </ul></div>
-        </li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<div id="projects" class="container">
-  <!-- Education -->
-  <div class="card">
-    <div class="card-content">
-      <h2>Projects</h2>
-      <p><li><u>SmartFlick Finder</u> -- Minor Project</li><div class="content">April, 2024 - Present<br> A Recommendation System powered by Machine Learning Algorithms (Cosine Similarity)</div></p>
-      <p><li><u>Smart Security System</u> -- Mini Project</li><div class="content">March, 2024 - April, 2024<br>A Security Camera System optimised to capture based on the situation powered by OpenCV and Image Processing</div></p>
-    </div>
-  </div>
-</div>
-
-<div id="certifications" class="container">
-  <!-- Workshops & Certifications -->
-  <div class="card">
-    <div class="card-content">
-      <h2>Workshops & Certifications</h2>
-      <p><li><u>AI and Data Skills</u></li><br><div class="content">June, 2024 - YBI Foundation<br>Completed a 2 weeks course on Artificial Intelligence and Data Skills which was an Internship cum Certification Program.</p></div>
-      <p><li><u>Cyber Security / Fundamentals of Cyber Security</u></li><br><div class="content">10th - 12th July, 2023 - Loyola Academy, Secunderabad<br>Participated in a 3 days Practical Hands-on Workshop on CYBER SECURITY (Level - 1) conducted by the dept of B.Sc Computer Science and Engineering in association with Supraja Technologies.</p></div>
-      <p><li><u>IT Fundamentals / Comptia IT Fundamentals (FC0-U61)</u></li><br><div class="content">December 10th, 2023 - Comptia, Udemy<br>Completed a Comptia IT Fundamentals (FC0-U61) ITF+ Course on Udemy instructed by Mike Chapple, Ph.D.</p></div>
-      <p><li><u>Psychology / Introduction to Psychology (NPTEL)</u></li><br><div class="content">January - March, 2023 - IIT Kanpur, NPTEL, Swayam<br>Completed an Introduction to Psychology course offered by the Institute of Technology, Kanpur on NPTEL, Swayam.</p></div>
-      <p><li><u>Spanish / Language</u></li><br><div class="content">December, 2023 - Loyola Academy, Secunderabad<br>Completed a Spanish Language course offered as a Skill Enhancement Certificate Course at Loyola Academy, Secunderabad.</p></div>
-    </div>
-  </div>
-</div>
-
-<div id="skills" class="container">
-  <!-- Key Skills -->
-  <div class="card">
-    <div class="card-content">
-      <h2>Key Skills</h2>
-      <ul>
-        <li>Problem Solving</li>
-        <li>Communication<br>
-          <div class="content"><ul>
-            <li>English (Spoken and Literature)</li>
-            <li>Hindi (Spoken and Literature)</li>
-            <li>Kannada (Spoken and Literature)</li>
-            <li>Telugu (Spoken and Literature)</li>
-          </ul></div>
-        </li>
-        <li>Critical Thinking</li>
-        <li>Effective Team Management and Leadership</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<div id="technical-skills" class="container">
-  <!-- Technical Skills -->
-  <div class="card">
-    <div class="card-content">
-      <h2>Technical Skills</h2>
-      <ul>
-        <li>Web Development<br>
-          <div class="content"><ul>
-            <li>Hyper Text Markup Language - HTML</li>
-            <li>Cascading Style Sheets - CSS</li>
-            <li>JavaScript - JS</li>
-          </ul></div> 
-        </li>
-        <li>Machine Learning</li>
-        <li>Python</li>
-        <li>Advanced Java</li>
-        <li>OpenCV</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<div id="achievements" class="container">
-  <!-- Achievements and Involvements -->
-  <div class="card">
-    <div class="card-content">
-      <h2>Volunteering</h2>
-      <p><u><li>Point of Contact - Vision Hive Hub</u> -- Let Us Dream</li><br><div class="content">July 2024 - Ongoing<br>The Let Us Dream Community Hubs are a platform for students to turn into intellects by indulging themselves into various Hubs and discover their true potential.</p></div>
-      <p><u><li>Organiser - Technical Team</u> -- Let Us Dream - Triennial International Conference - 2023</li><br><div class="content">November 2023<br>With the theme of Empowered Communities, the LET US DREAM conference brings together individuals with transformative stories of social intervention.</p></div>
-      <p><u><li>Volunteer</u> -- MAGIC Youth - Transnational Youth Summit - 2022</li><br><div class="content">December 2022<br>Transnational Youth Summit - 2022 was a mock Model United Nations summit which focused on bringing out awareness regarding the global issues among the youth.</p></div>
-    </div>
-  </div>
-</div>
-
-<div id="more" class="container">
-  <!-- More Data -->
-  <div class="card">
-    <div class="card-content">
-      <h2>For More Information</h2>
-      <form action="https://api.web3forms.com/submit" method="POST" id="Userform">
-        <input type="hidden" name="access_key" value="8fa8c3b5-34d8-460f-ba71-b685475d0803" />
-        <label for="firstName">First Name:</label>
-        <input type="text" id="firstName" name="firstName" required><br>
-
-        <label for="lastName">Last Name:</label>
-        <input type="text" id="lastName" name="lastName" required><br>
-
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required><br>
-
-        <label for="phone">Phone Number:</label>
-        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required><br>
-
-        <label for="query">Query:</label><br>
-        <textarea id="query" name="query" rows="4" cols="50" required></textarea><br>
-
-        <button type="submit">Submit</button>
-      </form>
-    </div>
-  </div>
-</div>
-<!-- footer with contact info and socials -->
-<footer>
-  <div class="social-icons">
-    <a href="https://www.instagram.com/_arjun__r"><img src="https://arjun33388.github.io/My-Resume/—Pngtree—instagram icon instagram logo_3584852.png" alt="Instagram"></a>
-    <a href="https://www.facebook.com/arjun33388"><img src="https://arjun33388.github.io/My-Resume/logo-facebookpng-32204.png" alt="Facebook"></a>
-  </div>
-  <div class="contact-info">
-    <p>Contact Info: <a href="mailto:arjun33388@gmail.com">arjun33388@gmail.com</a> | Phone: +91 70757 34XXX</a></p>
-  </div>
-  <div class="social-icons">
-    <a href="https://www.linkedin.com/in/-arjun--r/"><img src="https://arjun33388.github.io/My-Resume/linkedin-logo-png-1837.png" alt="LinkedIn"></a>
-    <a href="https://github.com/Arjun33388"><img src="https://arjun33388.github.io/My-Resume/512x512-logo-27170.png" alt="GitHub"></a>
-  </div>
-</footer>
-
-<script>
-  // Smooth scroll function
-  function scrollToSection(sectionId) {
-    const section = document.getElementById(sectionId);
-    section.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  // to hide the header 
-  window.addEventListener('scroll', function() {
-    const header = document.querySelector('header');
-    if (window.scrollY > 50) {
-      header.classList.add('hidden');
-    } else {
-      header.classList.remove('hidden');
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('arjun-portfolio-theme', theme);
+      if (theme === 'light') {
+        themeLabel.textContent = 'Lively Light';
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+      } else {
+        themeLabel.textContent = 'Techie Dark';
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
+      }
     }
-  });
-  
-  // Change position of navigation bar after scrolling
-  window.addEventListener('scroll', function() {
-    if (window.scrollY > 50) {
-      document.querySelector('nav').classList.remove('open');
-      document.querySelector('nav').classList.add('left');
-    } else {
-      document.querySelector('nav').classList.remove('left');
-    }
-  });
 
-  // Show navigation bar on hover when it's on the left
-  window.addEventListener('mousemove', function(event) {
-    const nav = document.querySelector('nav');
-    if (nav.classList.contains('left') && event.clientX < 20) {
-      nav.classList.add('open');
-    }
-  });
+    const savedTheme = localStorage.getItem('arjun-portfolio-theme') || 'dark';
+    applyTheme(savedTheme);
 
-  // Change position of footer bar at the end of the webpage
-  window.addEventListener('scroll', function() {
-    const footer = document.querySelector('footer');
-    const moreDataCard = document.getElementById('more');
-    const moreDataCardTop = moreDataCard.getBoundingClientRect().top;
-    const viewportHeight = window.innerHeight;
-
-    if (moreDataCardTop <= viewportHeight) {
-      footer.classList.add('bottom');
-    } else {
-      footer.classList.remove('bottom', 'open');
-    }
-  });
-
-  // Show footer bar on hover when it's on the bottom 
-  window.addEventListener('mousemove', function(event) {
-    const footer = document.querySelector('footer');
-    const moreDataCard = document.getElementById('more');
-    const moreDataCardTop = moreDataCard.getBoundingClientRect().top;
-    const viewportHeight = window.innerHeight;
-
-    if (moreDataCardTop <= viewportHeight && event.clientY > (viewportHeight - 60)) {
-      footer.classList.add('open');
-    } else {
-      footer.classList.remove('open');
-    }
-  });
-  //form reset
-  document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('Userform');
-    
-    form.addEventListener('submit', function () {
-      // Clear form fields after submission
-      form.reset();
+    themeToggleBtn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
     });
-  });
-</script>
+
+    // 2. Smooth CSS Grid Accordions
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      item.classList.toggle('open');
+    }
+
+    document.getElementById('toggle-all-exp').addEventListener('click', () => {
+      const items = document.querySelectorAll('.accordion-item');
+      const anyClosed = Array.from(items).some(i => !i.classList.contains('open'));
+      items.forEach(i => i.classList.toggle('open', anyClosed));
+    });
+
+    // 3. Skills Domain Filtering
+    const filterBtns = document.querySelectorAll('.skill-filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => {
+          b.style.background = 'transparent';
+          b.style.color = 'var(--text-secondary)';
+          b.style.borderColor = 'var(--border-subtle)';
+        });
+        btn.style.background = 'var(--accent-primary)';
+        btn.style.color = '#ffffff';
+        btn.style.borderColor = 'var(--accent-primary)';
+
+        skillCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 4. Mouse-Tracking Card Spotlight
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 5. Scroll Progress Bar, Scroll-Spy & Reveal Observer
+    const progressBar = document.getElementById('scroll-progress');
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('header nav a.nav-link');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${pct}%`;
+
+      let currentId = '';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 160) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    setTimeout(() => {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }, 650);
+
+    // 6. Direct WhatsApp & Email Inquiry Dispatcher
+    function sendInquiry(channel) {
+      const form = document.getElementById('Userform');
+      if (!form.reportValidity()) return;
+
+      const first = document.getElementById('firstName').value.trim();
+      const last = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim() || 'Not provided';
+      const query = document.getElementById('query').value.trim();
+      const feedback = document.getElementById('form-feedback');
+
+      const message = `Hi Arjun,\n\nName: ${first} ${last}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${query}`;
+
+      if (channel === 'whatsapp') {
+        window.open(`https://wa.me/917075734363?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+        feedback.textContent = 'Opening WhatsApp with your pre-filled message...';
+      } else {
+        const subject = `Portfolio Inquiry from ${first} ${last}`;
+        window.location.href = `mailto:arjun33388@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+        feedback.textContent = 'Opening your email client addressed to arjun33388@gmail.com...';
+      }
+
+      feedback.classList.remove('hidden');
+      form.reset();
+    }
+  </script>
 </body>
 </html>
